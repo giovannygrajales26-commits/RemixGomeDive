@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neon Item Rush</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">NEON ARCADE // REMIX 01</p>
+        <h1>NEON <span>ITEM RUSH</span></h1>
+      </div>
+      <div class="stats">
+        <div><small>LEVEL</small><strong id="level-label">1 / 10</strong></div>
+        <div><small>RUN</small><strong id="distance">0 m</strong></div>
+        <div><small>BEST</small><strong id="best">0 m</strong></div>
+        <div><small>ITEMS</small><strong id="items">0</strong></div>
+      </div>
+    </header>
+
+    <section class="game-wrap">
+      <canvas id="game" width="900" height="500" aria-label="Neon Item Rush side-scrolling runner game"></canvas>
+      <div class="double-jump-box" id="double-jump-box" aria-live="polite">
+        <span class="double-jump-icon">⤴</span>
+        <span class="double-jump-label"><b>DOUBLE JUMP</b><small id="double-jump-timer">READY</small></span>
+      </div>
+      <div class="overlay" id="overlay">
+        <div class="panel">
+          <p class="eyebrow">MISSION 01 // ADAPT OR CRASH</p>
+          <h2 id="overlay-title">The grid is getting dangerous.</h2>
+          <p id="overlay-copy">Auto-run through a neon obstacle course. Jump, slide, and collect powerups. Each symbol gives you a different ability—save them for the moments you need them.</p>
+          <div class="level-select" id="level-select" aria-label="Choose a level"></div>
+          <button id="start-btn">START LEVEL 1</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="powerups">
+      <div class="powerup-card">
+        <span class="power-symbol dash">⚡</span>
+        <div><b>PHASE DASH <kbd>1</kbd></b><small>Blast through hazards for 1.2 seconds</small></div>
+        <strong id="dash-count">0</strong>
+      </div>
+      <div class="powerup-card">
+        <span class="power-symbol shield">⬡</span>
+        <div><b>SHIELD <kbd>2</kbd></b><small>Block one hit, then it breaks</small></div>
+        <strong id="shield-count">0</strong>
+      </div>
+      <div class="powerup-card">
+        <span class="power-symbol slow">◷</span>
+        <div><b>TIME WARP <kbd>3</kbd></b><small>Slow hazards for 3 seconds</small></div>
+        <strong id="slow-count">0</strong>
+      </div>
+      <div class="powerup-card laser-card">
+        <span class="power-symbol laser">✦</span>
+        <div><b>LASER GUN <kbd>LEFT CLICK</kbd></b><small>Collect for 1 shot; destroy the first obstacle ahead</small></div>
+        <strong id="laser-count">0 / 1</strong>
+      </div>
+    </section>
+
+    <section class="helpbar">
+      <div><kbd>W</kbd> / <kbd>↑</kbd> / <kbd>SPACE</kbd><span>Jump · press again to double-jump (2.5s cooldown)</span></div>
+      <div><kbd>S</kbd> / <kbd>↓</kbd><span>Slide</span></div>
+      <div><kbd>A</kbd> <kbd>D</kbd><span>Shift on track</span></div>
+      <div><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd><span>Use powerup</span></div>
+      <div><kbd>LEFT CLICK</kbd><span>Fire laser (1 bullet)</span></div>
+      <div><kbd>R</kbd><span>Restart</span></div>
+    </section>
+    <p class="tip">⚡ Phase through a danger cluster · ⬡ Save a hit · ◷ Slow a tough pattern · ✦ Collect a gold drop for one laser shot</p>
+    <footer>Original geometric artwork · Auto-runner prototype · One-screen course</footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
